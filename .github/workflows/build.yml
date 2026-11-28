@@ -23,5 +23,5 @@ jobs:
     - name: Package game build artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Line-em-up
-        path: dist/main.exe
+        name: Line-em-up-Windows
+        path: dist/Line_em_up.exe
