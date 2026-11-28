@@ -1,0 +1,27 @@
+name: Build Windows Game
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Windows Python Environment
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        
+    - name: Install Game Dependencies
+      run: |
+        pip install pyinstaller customtkinter pygame numpy
+        
+    - name: Compile Standalone Executable
+      run: |
+        pyinstaller --onefile --noconsole --add-data ".:." Line_em_up.py
+        
+    - name: Package game build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Line-em-up
+        path: dist/main.exe

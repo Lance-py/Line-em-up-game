@@ -1,0 +1,3 @@
+([('Line em up',
+   '/Users/lancemuasa/Desktop/line_em_up/dist/Line em up',
+   'EXECUTABLE')],)
